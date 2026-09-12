@@ -1,0 +1,24 @@
+CARECOMPASS UI/UX UPDATE
+
+Updated frontend design:
+- Classic professional medical visual system
+- Deep forest green + warm ivory + muted gold palette
+- Consistent typography, buttons, cards, forms and badges
+- Redesigned/styled home page, symptom checker, doctors, doctor profile, booking, auth, history and admin screens
+- Responsive desktop/tablet/mobile layouts
+- Existing backend/API logic preserved
+
+IMPORTANT:
+- node_modules folders are intentionally excluded from this package.
+- backend/.env is intentionally excluded for security. Keep your existing local .env file.
+
+Run:
+1. cd backend
+2. npm install
+3. node seed.js (only if you need to seed again)
+4. npm run dev
+
+In a second terminal:
+1. cd frontend
+2. npm install
+3. npm run dev
