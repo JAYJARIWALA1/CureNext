@@ -18,7 +18,7 @@ const SYMPTOMS = [
   'fatigue', 'chills', 'excessive_sweating', 'shortness_of_breath', 'wheezing',
   'chest_pain', 'nausea', 'vomiting', 'diarrhea', 'stomach_pain',
   'lower_right_abdominal_pain', 'loss_of_appetite', 'skin_rash', 'itching', 'sneezing', 'watery_eyes',
-  'hives', 'skin_peeling', 'scaly_skin',
+  'hives', 'skin_peeling', 'scaly_skin', 'hyperpigmentation',
   'red_spots', 'dry_skin', 'joint_pain', 'joint_stiffness', 'swelling',
   'back_pain', 'dizziness', 'blurred_vision', 'eye_redness', 'eye_pain',
   'ear_pain', 'hearing_loss', 'facial_pain', 'toothache', 'gum_bleeding',
@@ -149,6 +149,12 @@ const CONDITIONS = [
     condition: 'Acne / Hair Loss',
     specialty: 'Dermatologist',
     symptoms: ['acne', 'hair_loss', 'itching'],
+    urgency: 'Mild',
+  },
+  {
+    condition: 'Hyperpigmentation / Melasma',
+    specialty: 'Dermatologist',
+    symptoms: ['hyperpigmentation', 'dry_skin', 'skin_rash'],
     urgency: 'Mild',
   },
   {

@@ -5,7 +5,7 @@ import UrgencyBanner from '../components/UrgencyBanner.jsx';
 import EmergencyActions from '../components/EmergencyActions.jsx';
 
 const formatLabel = (value) => value.replace(/_/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
-const commonLabels = ['headache', 'fever', 'cough', 'sore throat', 'stomach pain', 'dizziness', 'fatigue', 'nausea', 'skin rash', 'itching', 'sneezing', 'hives', 'back pain', 'chest pain'];
+const commonLabels = ['headache', 'fever', 'cough', 'sore throat', 'stomach pain', 'dizziness', 'fatigue', 'nausea', 'skin rash', 'itching', 'sneezing', 'hives', 'hyperpigmentation', 'back pain', 'chest pain'];
 const analysisCopy = {
   'en-IN': { mild: 'Your result does not suggest an immediate emergency, but keep monitoring how you feel.', moderate: 'Your symptoms may benefit from a timely conversation with a healthcare professional.', severe: 'Your result includes warning signs that should be reviewed urgently by a healthcare professional.' },
   'hi-IN': { mild: 'आपके परिणाम में तत्काल आपातकाल के संकेत नहीं हैं, फिर भी अपने स्वास्थ्य पर ध्यान रखें।', moderate: 'इन लक्षणों के लिए जल्द ही डॉक्टर से बात करना उचित है।', severe: 'आपके परिणाम में चेतावनी संकेत हैं, इसलिए तुरंत डॉक्टर से सलाह लें।' },
@@ -42,6 +42,19 @@ const conditionAliases = {
   'seasonal allergy': ['sneezing', 'watery_eyes', 'runny_nose'],
   allergy: ['sneezing', 'itching', 'skin_rash'],
   'fungal infection': ['itching', 'skin_rash', 'scaly_skin'],
+  hyperpigmentation: ['hyperpigmentation', 'dry_skin', 'skin_rash'],
+  melasma: ['hyperpigmentation', 'dry_skin', 'skin_rash'],
+  migraine: ['headache', 'dizziness', 'blurred_vision'],
+  'common cold': ['cough', 'sore_throat', 'runny_nose'],
+  flu: ['fever', 'body_ache', 'chills', 'fatigue'],
+  influenza: ['fever', 'body_ache', 'chills', 'fatigue'],
+  asthma: ['shortness_of_breath', 'wheezing', 'cough'],
+  bronchitis: ['cough', 'chest_pain', 'fatigue'],
+  pneumonia: ['cough', 'shortness_of_breath', 'fever'],
+  'food poisoning': ['vomiting', 'diarrhea', 'stomach_pain', 'nausea'],
+  'acid reflux': ['heartburn', 'bloating', 'stomach_pain'],
+  gerd: ['heartburn', 'bloating', 'stomach_pain'],
+  diabetes: ['frequent_urination', 'excessive_thirst', 'fatigue'],
 };
 
 const SymptomChecker = () => {
@@ -70,12 +83,13 @@ const SymptomChecker = () => {
     if (!pendingVoiceText || !allSymptoms.length) return;
     const matched = matchTextToSymptoms(pendingVoiceText);
     if (matched.length) {
-      const symptoms = [...new Set([...selected, ...matched])];
+      const symptoms = [...new Set(matched)];
       setSelected(symptoms);
       analyzeSymptoms(symptoms);
     }
     setPendingVoiceText('');
-  }, [allSymptoms, pendingVoiceText, selected]);
+  }, [allSymptoms, pendingVoiceText]);
+
 
   const toggleSymptom = (symptom) => setSelected((current) => current.includes(symptom) ? current.filter((item) => item !== symptom) : [...current, symptom]);
   const removeSymptom = (symptom) => setSelected((current) => current.filter((item) => item !== symptom));
@@ -118,7 +132,7 @@ const SymptomChecker = () => {
     recognition.lang = voiceLanguage;
     recognition.interimResults = false;
     recognition.continuous = false;
-    recognition.onstart = () => { setVoiceError(''); setIsListening(true); };
+    recognition.onstart = () => { setVoiceError(''); setResult(null); setIsListening(true); };
     recognition.onresult = (event) => {
       const transcript = Array.from(event.results).map((item) => item[0].transcript).join(' ').trim();
       if (!transcript) { setVoiceError('No speech was detected. Please try again.'); return; }
@@ -127,11 +141,12 @@ const SymptomChecker = () => {
       const matched = matchTextToSymptoms(transcript);
       if (matched.length) {
         setVoiceError('');
-        const symptoms = [...new Set([...selected, ...matched])];
+        const symptoms = [...new Set(matched)];
         setSelected(symptoms);
         analyzeSymptoms(symptoms);
         setPendingVoiceText('');
       } else {
+        setVoiceError('I could not match that speech to a symptom. Please mention symptoms like fever, cough, itching, rash, or headache.');
         setPendingVoiceText(transcript);
       }
     };
