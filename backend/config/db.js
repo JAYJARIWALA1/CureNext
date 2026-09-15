@@ -1,12 +1,18 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
 const connectDB = async () => {
   try {
-    const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/symptom_doctor_app';
+    const uri = process.env.MONGO_URI;
+
+    if (!uri) {
+      throw new Error("MONGO_URI is not defined");
+    }
+
     await mongoose.connect(uri);
-    console.log('MongoDB connected:', uri);
+
+    console.log("MongoDB connected successfully");
   } catch (err) {
-    console.error('MongoDB connection failed:', err.message);
+    console.error("MongoDB connection failed:", err.message);
     process.exit(1);
   }
 };
