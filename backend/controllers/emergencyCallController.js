@@ -5,7 +5,7 @@ const EmergencyCall = require('../models/EmergencyCall');
 const createCall = async (req, res) => {
   try {
     const { condition } = req.body;
-    const roomId = `CareCompass-${(condition || 'consult').replace(/\s+/g, '')}-${Date.now()}`;
+    const roomId = `CureNext-${(condition || 'consult').replace(/\s+/g, '')}-${Date.now()}`;
 
     const call = await EmergencyCall.create({
       patient: req.user.id,

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { api } from '../api/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
-import CareCompassLogo from '../components/CareCompassLogo.jsx';
+import CureNextLogo from '../components/CureNextLogo.jsx';
 
 const Login = () => {
   const [form, setForm] = useState({ email: '', password: '' });
@@ -34,7 +34,7 @@ const Login = () => {
   return (
     <div className="page auth-page">
       <div className="container" style={{ maxWidth: 420 }}>
-        <CareCompassLogo className="auth-brand" />
+        <CureNextLogo className="auth-brand" />
         <h1 style={{ fontSize: 30 }}>Welcome back</h1>
         <p className="muted" style={{ marginBottom: 28 }}>Log in to check symptoms and manage bookings.</p>
 

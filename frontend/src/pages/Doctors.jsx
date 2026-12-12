@@ -68,7 +68,7 @@ const Doctors = () => {
         {/* Header */}
         <div style={{ marginBottom: 8 }}>
           <div className="section-eyebrow">
-            CareCompass · Doctors
+            CureNext · Doctors
           </div>
 
           <h1

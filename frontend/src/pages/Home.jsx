@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
-import CareCompassLogo from '../components/CareCompassLogo.jsx';
+import CureNextLogo from '../components/CureNextLogo.jsx';
 import Avatar from '../components/ui/Avatar.jsx';
 
 const quickActions = [
@@ -34,9 +34,9 @@ const Home = () => {
             <div className="hero-buttons"><Link to="/check" className="home-primary-btn">Check symptoms <span>→</span></Link><Link to="/doctors" className="home-secondary-btn">Find a doctor</Link></div>
             <div className="hero-trust"><span className="trust-item"><b>✓</b> Explainable guidance</span><span className="trust-item"><b>✓</b> Specialist matching</span><span className="trust-item"><b>✓</b> Private by design</span></div>
           </div>
-          <div className="hero-preview" aria-label="CareCompass health assessment preview">
-            <div className="preview-label"><CareCompassLogo compact /> <span>● Personal care workspace</span></div>
-            <div className="preview-heading"><div><small>HEALTH OVERVIEW</small><h2>How can we help today?</h2></div><div className="preview-heading-side"><Avatar name={user?.name || 'CareCompass'} size="sm" className="preview-profile-avatar" /><span className="preview-check">✓</span></div></div>
+          <div className="hero-preview" aria-label="CureNext health assessment preview">
+            <div className="preview-label"><CureNextLogo compact /> <span>● Personal care workspace</span></div>
+            <div className="preview-heading"><div><small>HEALTH OVERVIEW</small><h2>How can we help today?</h2></div><div className="preview-heading-side"><Avatar name={user?.name || 'CureNext'} size="sm" className="preview-profile-avatar" /><span className="preview-check">✓</span></div></div>
             <div className="preview-quick-grid"><Link to="/check"><span className="preview-action-icon blue">⌕</span><strong>Check symptoms</strong><small>Understand urgency</small></Link><Link to="/assistant"><span className="preview-action-icon teal">✦</span><strong>AI Assistant</strong><small>Ask a question</small></Link><Link to="/doctors"><span className="preview-action-icon green">+</span><strong>Find a doctor</strong><small>Browse specialists</small></Link><Link to="/nearby-care"><span className="preview-action-icon amber">⌖</span><strong>Nearby hospitals</strong><small>Find care nearby</small></Link></div>
             <div className="preview-upcoming"><small>UPCOMING APPOINTMENT</small><div className="preview-upcoming-row"><span className="preview-calendar">＋</span><div><strong>{upcoming ? upcoming.doctor?.name || 'Your appointment' : 'Your next appointment'}</strong><p>{upcoming ? `${upcoming.date} · ${upcoming.timeSlot}` : 'Book a doctor when you are ready'}</p></div><Link to={user ? '/my-history' : '/doctors'}>View {upcoming ? 'appointment' : 'doctors'} →</Link></div></div>
             <div className="preview-float preview-doctor"><span className="mini-avatar">DR</span><span><small>Specialist matching</small><strong>Find care with confidence</strong></span></div>
@@ -57,8 +57,8 @@ const Home = () => {
 
       <section className="emergency-home-section"><div className="home-container"><div className="emergency-home-card"><div><span className="section-eyebrow">EMERGENCY SUPPORT</span><h2>Need urgent help?</h2><p>If someone is in immediate danger, call local emergency services first.</p></div><div className="emergency-home-actions"><a href="tel:108" className="btn btn-danger">SOS 108</a><Link to="/emergency-contacts" className="btn btn-outline">Emergency contacts</Link><Link to="/nearby-care" className="btn btn-outline">Nearby hospitals</Link></div></div></div></section>
 
-      <section className="final-cta"><div className="home-container"><div className="cta-box"><div><span className="cta-label">READY WHEN YOU ARE</span><h2>Take the next step with confidence.</h2><p>Start a quick assessment or connect with a doctor who can help.</p></div><Link to="/check" className="cta-button">Check my symptoms <span>→</span></Link></div><p className="medical-disclaimer">CareCompass provides general health guidance only and is not a substitute for professional medical diagnosis or treatment.</p></div></section>
-      <footer className="site-footer"><div className="home-container"><div className="footer-main"><div><CareCompassLogo className="footer-brand" /><p>Helping you understand symptoms and find the right care.</p></div><div className="footer-links"><Link to="/check">Symptom Checker</Link><Link to="/doctors">Doctors</Link><Link to="/assistant">AI Assistant</Link><Link to="/nearby-care">Nearby Care</Link><a href="tel:108">Emergency</a></div></div><div className="footer-bottom"><span>General guidance only. Not a substitute for professional diagnosis.</span><span>© {new Date().getFullYear()} CareCompass</span></div></div></footer>
+      <section className="final-cta"><div className="home-container"><div className="cta-box"><div><span className="cta-label">READY WHEN YOU ARE</span><h2>Take the next step with confidence.</h2><p>Start a quick assessment or connect with a doctor who can help.</p></div><Link to="/check" className="cta-button">Check my symptoms <span>→</span></Link></div><p className="medical-disclaimer">CureNext provides general health guidance only and is not a substitute for professional medical diagnosis or treatment.</p></div></section>
+      <footer className="site-footer"><div className="home-container"><div className="footer-main"><div><CureNextLogo className="footer-brand" /><p>Helping you understand symptoms and find the right care.</p></div><div className="footer-links"><Link to="/check">Symptom Checker</Link><Link to="/doctors">Doctors</Link><Link to="/assistant">AI Assistant</Link><Link to="/nearby-care">Nearby Care</Link><a href="tel:108">Emergency</a></div></div><div className="footer-bottom"><span>General guidance only. Not a substitute for professional diagnosis.</span><span>© {new Date().getFullYear()} CureNext</span></div></div></footer>
     </main>
   );
 };

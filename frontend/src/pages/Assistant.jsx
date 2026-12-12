@@ -36,7 +36,7 @@ const Assistant = () => {
   return (
     <div className="page">
       <div className="container" style={{ maxWidth: 820 }}>
-        <div className="section-eyebrow">CareCompass · Health Assistant</div>
+        <div className="section-eyebrow">CureNext · Health Assistant</div>
         <h1 style={{ fontSize: 38 }}>Ask a health question.</h1>
         <p className="muted" style={{ maxWidth: 650, margin: '14px 0 26px' }}>
           Get calm, general health information and suggestions for your next step. This assistant does not diagnose or prescribe.
@@ -54,13 +54,13 @@ const Assistant = () => {
             )}
             {messages.map((item, index) => (
               <div key={`${item.role}-${index}`} className={`assistant-message ${item.role === 'user' ? 'assistant-user' : 'assistant-response'}`}>
-                <span className="assistant-role">{item.role === 'user' ? 'You' : 'CareCompass'}</span>
+                <span className="assistant-role">{item.role === 'user' ? 'You' : 'CureNext'}</span>
                 <p>{item.text}</p>
                 {item.emergency && <div className="alert alert-severe" style={{ margin: '12px 0 0' }}>Possible emergency detected. Call local emergency services or go to the nearest emergency department now.</div>}
                 {item.role === 'assistant' && <div className="assistant-next-actions"><button type="button" className="btn btn-outline btn-sm" onClick={() => navigate('/check')}>Check symptoms</button><button type="button" className="btn btn-outline btn-sm" onClick={() => navigate('/doctors')}>Find a doctor</button>{item.emergency && <><Link className="btn btn-danger btn-sm" to="/nearby-care">Nearby hospitals</Link><a className="btn btn-danger btn-sm" href="tel:108">Call 108</a></>}</div>}
               </div>
             ))}
-            {loading && <div className="assistant-message assistant-response"><span className="assistant-role">CareCompass</span><p className="muted">Thinking…</p></div>}
+            {loading && <div className="assistant-message assistant-response"><span className="assistant-role">CureNext</span><p className="muted">Thinking…</p></div>}
           </div>
           {error && <div className="alert alert-severe">{error}</div>}
           <form onSubmit={submit} className="assistant-form">

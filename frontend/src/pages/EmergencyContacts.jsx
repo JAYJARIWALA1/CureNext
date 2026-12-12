@@ -72,7 +72,7 @@ const EmergencyContacts = () => {
   return (
     <div className="page">
       <div className="container" style={{ maxWidth: 850 }}>
-        <div className="section-eyebrow">CareCompass · Safety</div>
+        <div className="section-eyebrow">CureNext · Safety</div>
         <h1 style={{ fontSize: 38 }}>Emergency contacts</h1>
         <p className="muted" style={{ maxWidth: 680, margin: '14px 0 26px' }}>Save people you trust so their phone numbers are ready when you use the emergency guidance flow. Contacts are private to your account.</p>
 

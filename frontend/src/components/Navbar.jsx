@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import CareCompassLogo from './CareCompassLogo.jsx';
+import CureNextLogo from './CureNextLogo.jsx';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -10,7 +10,7 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
-    const saved = window.localStorage.getItem('carecompass-theme');
+    const saved = window.localStorage.getItem('curenext-theme');
     if (saved === 'light' || saved === 'dark') return saved;
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
@@ -20,7 +20,7 @@ const Navbar = () => {
   const handleLogout = () => { logout(); setProfileOpen(false); closeMobile(); navigate('/'); };
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem('carecompass-theme', theme);
+    window.localStorage.setItem('curenext-theme', theme);
   }, [theme]);
   const toggleTheme = () => setTheme((current) => current === 'dark' ? 'light' : 'dark');
   const linkClass = (path) => `nav-link ${isActive(path) ? 'active' : ''}`;
@@ -28,7 +28,7 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-inner">
-        <Link to="/" className="logo" onClick={closeMobile} aria-label="CareCompass home"><CareCompassLogo compact /></Link>
+        <Link to="/" className="logo" onClick={closeMobile} aria-label="CureNext home"><CureNextLogo compact /></Link>
         <button className="mobile-menu-button" type="button" onClick={() => setMobileOpen((open) => !open)} aria-label="Toggle navigation" aria-expanded={mobileOpen}><span /><span /><span /></button>
         <div className={`nav-links ${mobileOpen ? 'open' : ''}`}>
           <Link onClick={closeMobile} to="/check" className={linkClass('/check')}>Symptom Checker</Link>

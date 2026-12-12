@@ -1,4 +1,4 @@
-CARECOMPASS UI/UX UPDATE
+CURENEXT UI/UX UPDATE
 
 Updated frontend design:
 - Classic professional medical visual system

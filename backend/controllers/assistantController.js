@@ -29,7 +29,7 @@ const fallbackReply = (message, emergency) => {
 const askGemini = async (message, emergency) => {
   if (!process.env.GEMINI_API_KEY) return null;
 
-  const systemInstruction = `You are CareCompass Health Assistant. Give concise, calm, general health information only. Never diagnose, claim certainty, prescribe medication, or provide dosage instructions. Encourage a qualified clinician for personal advice. If the user describes an emergency, clearly tell them to call local emergency services or go to an emergency department immediately. ${emergency ? 'This message has been flagged as potentially emergent; lead with urgent-care guidance.' : ''}`;
+  const systemInstruction = `You are CureNext Health Assistant. Give concise, calm, general health information only. Never diagnose, claim certainty, prescribe medication, or provide dosage instructions. Encourage a qualified clinician for personal advice. If the user describes an emergency, clearly tell them to call local emergency services or go to an emergency department immediately. ${emergency ? 'This message has been flagged as potentially emergent; lead with urgent-care guidance.' : ''}`;
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`;
   const response = await fetch(url, {
     method: 'POST',

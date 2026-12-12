@@ -1,0 +1,10 @@
+{
+  "name": "CureNext",
+  "short_name": "CureNext",
+  "description": "Smarter Healthcare, Better Decisions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f9fc",
+  "theme_color": "#1675d1",
+  "icons": []
+}

@@ -44,9 +44,9 @@ const NearbyCare = () => {
   return (
     <div className="page">
       <div className="container" style={{ maxWidth: 980 }}>
-        <div className="section-eyebrow">CareCompass · Nearby Care</div>
+        <div className="section-eyebrow">CureNext · Nearby Care</div>
         <h1 style={{ fontSize: 38 }}>Find nearby hospitals.</h1>
-        <p className="muted" style={{ maxWidth: 700, margin: '14px 0 24px' }}>Use your location to find hospitals and emergency centers within about 10 km. Your coordinates are used only in this browser search and are not saved by CareCompass.</p>
+        <p className="muted" style={{ maxWidth: 700, margin: '14px 0 24px' }}>Use your location to find hospitals and emergency centers within about 10 km. Your coordinates are used only in this browser search and are not saved by CureNext.</p>
         <div className="flex gap-8" style={{ flexWrap: 'wrap', marginBottom: 20 }}>
           <button className="btn btn-primary" onClick={findNearby} disabled={status === 'locating' || status === 'loading'}>{status === 'locating' ? 'Requesting location…' : status === 'loading' ? 'Finding care…' : 'Use my location'}</button>
           <a className="btn btn-outline" href={googleUrl} target="_blank" rel="noopener noreferrer">Open Google Maps</a>

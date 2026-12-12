@@ -23,7 +23,7 @@ const sendMail = async ({ to, subject, html }) => {
 
   try {
     await transporter.sendMail({
-      from: `"CareCompass" <${process.env.EMAIL_USER}>`,
+      from: `"CureNext" <${process.env.EMAIL_USER}>`,
       to,
       subject,
       html,
@@ -46,7 +46,7 @@ const bookingReceivedEmail = ({ patientName, doctorName, date, timeSlot }) => `
     <strong>${date}</strong> at <strong>${timeSlot}</strong> has been received
     and is pending confirmation.</p>
     <p>We'll email you again once it's confirmed.</p>
-    <p style="color:#888; font-size:12px;">— CareCompass</p>
+    <p style="color:#888; font-size:12px;">— CureNext</p>
   </div>
 `;
 
@@ -64,7 +64,7 @@ const appointmentConfirmedEmail = ({ patientName, doctorName, specialty, date, t
       ${appointmentId ? `<tr><td style="padding:6px 0; color:#666;">Booking reference</td><td style="padding:6px 0; font-family:monospace;">${appointmentId}</td></tr>` : ''}
     </table>
     <p>Please arrive 10 minutes early and mention your token number at reception.</p>
-    <p style="color:#888; font-size:12px;">— CareCompass</p>
+    <p style="color:#888; font-size:12px;">— CureNext</p>
   </div>
 `;
 
@@ -77,7 +77,7 @@ const appointmentReminderEmail = ({ patientName, doctorName, date, timeSlot, add
     <strong>${timeSlot}</strong>.</p>
     ${tokenNumber ? `<p>Your token number: <strong>#${tokenNumber}</strong></p>` : ''}
     ${address ? `<p>Clinic address: <strong>${address}</strong></p>` : ''}
-    <p style="color:#888; font-size:12px;">— CareCompass</p>
+    <p style="color:#888; font-size:12px;">— CureNext</p>
   </div>
 `;
 

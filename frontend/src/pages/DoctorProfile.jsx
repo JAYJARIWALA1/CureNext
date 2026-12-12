@@ -87,7 +87,7 @@ const DoctorProfile = () => {
           className="section-eyebrow"
           style={{ marginBottom: 10 }}
         >
-          CareCompass · Doctor Profile
+          CureNext · Doctor Profile
         </div>
 
         {/* Main Card */}
